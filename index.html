@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма обратной связи - Задание 8</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <main>
+        <div class="container">
+            <h1><i class="fas fa-comment-dots"></i> Веб-приложение с формой обратной связи</h1>
+            <p class="description">Это демонстрация задания №8 по разработке пользовательского Web-интерфейса. Нажмите кнопку ниже, чтобы открыть форму обратной связи.</p>
+            
+            <div class="features">
+                <h2><i class="fas fa-check-circle"></i> Реализованные функции:</h2>
+                <ul>
+                    <li>Модальная форма с полями: ФИО, Email, телефон, организация, сообщение</li>
+                    <li>Адаптивный дизайн для мобильных устройств</li>
+                    <li>Изменение URL при открытии формы с поддержкой кнопки "Назад"</li>
+                    <li>Сохранение данных в LocalStorage</li>
+                    <li>Отправка данных на сервер без перезагрузки страницы</li>
+                    <li>Отображение статуса отправки</li>
+                </ul>
+            </div>
+            
+            <button id="openFormBtn" class="btn-primary">
+                <i class="fas fa-envelope"></i> Открыть форму обратной связи
+            </button>
+            
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> Инструкция:</h3>
+                <p>1. Нажмите кнопку выше, чтобы открыть форму</p>
+                <p>2. Заполните все обязательные поля (отмечены *)</p>
+                <p>3. Данные сохраняются автоматически при вводе</p>
+                <p>4. При нажатии кнопки "Назад" в браузере форма закроется</p>
+                <p>5. Для тестирования отправки используйте test@example.com</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно с формой -->
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-headset"></i> Форма обратной связи</h2>
+                <button id="closeModalBtn" class="close-btn">&times;</button>
+            </div>
+            
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="fullName"><i class="fas fa-user"></i> ФИО *</label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="Введите ваше полное имя">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="example@mail.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone"><i class="fas fa-phone"></i> Телефон</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+7 (XXX) XXX-XX-XX">
+                </div>
+                
+                <div class="form-group">
+                    <label for="organization"><i class="fas fa-building"></i> Организация</label>
+                    <input type="text" id="organization" name="organization" placeholder="Название вашей организации">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message"><i class="fas fa-comment"></i> Сообщение *</label>
+                    <textarea id="message" name="message" rows="5" required placeholder="Введите ваше сообщение..."></textarea>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="agree" name="agree" required>
+                    <label for="agree">Я согласен с политикой обработки персональных данных *</label>
+                </div>
+                
+                <div id="formStatus" class="form-status"></div>
+                
+                <div class="form-buttons">
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Отправить
+                    </button>
+                    <button type="button" id="clearFormBtn" class="btn-secondary">
+                        <i class="fas fa-trash"></i> Очистить
+                    </button>
+                </div>
+            </form>
+            
+            <div class="modal-footer">
+                <p><i class="fas fa-lightbulb"></i> Данные автоматически сохраняются при вводе</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
