@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // URL для отправки формы (используем Formspree для демонстрации)
     // Замените на свой endpoint от formcarry.com или slapform.com
-    const FORM_SUBMIT_URL = 'https://formspree.io/f/xdoqneap';
+    const FORM_SUBMIT_URL = 'https://formcarry.com/s/yLL7esgGx3p';
     
     // Состояние формы
     let isFormOpen = false;
@@ -287,4 +287,5 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Инициализация при загрузке страницы
     console.log('Форма обратной связи инициализирована. Готово к работе!');
+
 });
